@@ -1,0 +1,38 @@
+[
+  {
+    "view": 1,
+    "name": "front",
+    "azimuth": 0.0,
+    "elevation": 0.0
+  },
+  {
+    "view": 2,
+    "name": "back, from below",
+    "azimuth": 166.4,
+    "elevation": -48.2
+  },
+  {
+    "view": 3,
+    "name": "top",
+    "azimuth": 0.0,
+    "elevation": 84.3
+  },
+  {
+    "view": 4,
+    "name": "right side",
+    "azimuth": 248.4,
+    "elevation": -10.1
+  },
+  {
+    "view": 5,
+    "name": "left side",
+    "azimuth": 103.2,
+    "elevation": 2.6
+  },
+  {
+    "view": 6,
+    "name": "back, from above",
+    "azimuth": 165.2,
+    "elevation": 44.0
+  }
+]

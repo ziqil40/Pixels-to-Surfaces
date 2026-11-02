@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.blend1
+
+# Course homework (the quilting code is ported in scripts/course_quilting.py)
+suzanne/4_quilting copy.pdf

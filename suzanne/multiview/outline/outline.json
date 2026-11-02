@@ -1,0 +1,200 @@
+{
+  "fur_front": {
+    "image": "suzanne/suzanne_gemini.png",
+    "view": 1,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.9382924600853179,
+    "left_out_px": 1,
+    "added_px": 9387,
+    "model_px": 142750
+  },
+  "zebra_front": {
+    "image": "suzanne/zebra.jpeg",
+    "view": 1,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.9854300944152179,
+    "left_out_px": 1326,
+    "added_px": 765,
+    "model_px": 142750
+  },
+  "gemini_side_view1": {
+    "image": "suzanne/multiview/gemini_side/view1.png",
+    "view": 1,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.6487515792726711,
+    "left_out_px": 0,
+    "added_px": 77288,
+    "model_px": 142750
+  },
+  "gemini_side_aligned_view1": {
+    "image": "suzanne/multiview/gemini_side_aligned/view1.png",
+    "view": 1,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.8959939481647151,
+    "left_out_px": 6541,
+    "added_px": 9270,
+    "model_px": 142750,
+    "scale": 0.8129511650452007,
+    "shift_px": [
+      -0.7454875656328568,
+      16.31124212574713
+    ]
+  },
+  "gemini_side_view2": {
+    "image": "suzanne/multiview/gemini_side/view2.png",
+    "view": 2,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.9396490661231996,
+    "left_out_px": 0,
+    "added_px": 9713,
+    "model_px": 151229
+  },
+  "gemini_side_aligned_view2": {
+    "image": "suzanne/multiview/gemini_side_aligned/view2.png",
+    "view": 2,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.9711490086301423,
+    "left_out_px": 664,
+    "added_px": 3809,
+    "model_px": 151229,
+    "scale": 0.9793549742603066,
+    "shift_px": [
+      -0.4291908140158398,
+      2.2897626402881883
+    ]
+  },
+  "gemini_side_view3": {
+    "image": "suzanne/multiview/gemini_side/view3.png",
+    "view": 3,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.8905144348089433,
+    "left_out_px": 130,
+    "added_px": 18669,
+    "model_px": 153034
+  },
+  "gemini_side_aligned_view3": {
+    "image": "suzanne/multiview/gemini_side_aligned/view3.png",
+    "view": 3,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.9352091863436259,
+    "left_out_px": 1142,
+    "added_px": 9381,
+    "model_px": 153034,
+    "scale": 0.9694293875652968,
+    "shift_px": [
+      -0.9198182237165042,
+      4.767682325047531
+    ]
+  },
+  "gemini_side_view4": {
+    "image": "suzanne/multiview/gemini_side/view4.png",
+    "view": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.39039661892218375,
+    "left_out_px": 550,
+    "added_px": 186672,
+    "model_px": 120449
+  },
+  "gemini_side_aligned_view4": {
+    "image": "suzanne/multiview/gemini_side_aligned/view4.png",
+    "view": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.8270446925003183,
+    "left_out_px": 3533,
+    "added_px": 20917,
+    "model_px": 120449,
+    "scale": 0.6193102130502691,
+    "shift_px": [
+      2.4657965218560776,
+      12.144064066525175
+    ]
+  },
+  "gemini_side_view5": {
+    "image": "suzanne/multiview/gemini_side/view5.png",
+    "view": 5,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.7824397405763622,
+    "left_out_px": 293,
+    "added_px": 32011,
+    "model_px": 116472
+  },
+  "gemini_side_aligned_view5": {
+    "image": "suzanne/multiview/gemini_side_aligned/view5.png",
+    "view": 5,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.9197611178006029,
+    "left_out_px": 2658,
+    "added_px": 7271,
+    "model_px": 116472,
+    "scale": 0.9040460874539105,
+    "shift_px": [
+      -13.842530814197062,
+      6.4867419918971905
+    ]
+  },
+  "gemini_side_view6": {
+    "image": "suzanne/multiview/gemini_side/view6.png",
+    "view": 6,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.9643515914234507,
+    "left_out_px": 68,
+    "added_px": 5382,
+    "model_px": 147500
+  },
+  "gemini_side_aligned_view6": {
+    "image": "suzanne/multiview/gemini_side_aligned/view6.png",
+    "view": 6,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.9816258240327008,
+    "left_out_px": 530,
+    "added_px": 2221,
+    "model_px": 147500,
+    "scale": 0.9874590063794216,
+    "shift_px": [
+      -0.2667529075005177,
+      1.947189747589448
+    ]
+  }
+}

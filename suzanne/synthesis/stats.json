@@ -1,0 +1,19 @@
+{
+  "surface_coverage": {
+    "visible at all": 0.35914117097854614,
+    "within 75 deg of head-on": 0.26797735691070557,
+    "within 60 deg": 0.20407560467720032,
+    "within 45 deg": 0.13871371746063232
+  },
+  "atlas_texels_trusted_fully": 0.16966210615741095,
+  "atlas_texels_synthesized_fully": 0.7317829393271061,
+  "fur_scale_factor": 0.8294269602439853,
+  "keep_thresholds_cos": [
+    0.35,
+    0.6
+  ],
+  "quilting_block_overlap": [
+    14,
+    4
+  ]
+}
