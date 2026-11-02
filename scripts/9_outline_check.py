@@ -17,11 +17,16 @@ IoU), and saved to gemini_side_aligned/. Step 8 then uses those images too, so e
 lands on the part of the model it was painted for. Only size and position are fixed; if Gemini
 drew a part in a different shape, that stays.
 
+Lining up the front view by its outline moves the face off the model (Gemini's extra size there
+is fur and ears, not a bigger face), so gemini_side_mixed/ keeps the front view as Gemini drew
+it and uses the lined-up images for views 2-6.
+
 Checks last week's front-view images (suzanne_gemini.png, zebra.jpeg), the 6-view images in
 multiview/gemini_side/, and the lined-up versions.
 Run:  python3 scripts/9_outline_check.py   (before step 8)
 """
 import json
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -148,6 +153,9 @@ for k in range(1, 7):
     results[f'gemini_side_view{k}'] = check(f'gemini_side_view{k}', src, k)
     moved = align(src, dst, k)
     results[f'gemini_side_aligned_view{k}'] = {**check(f'gemini_side_aligned_view{k}', dst, k), **moved}
+    mixed = MV / 'gemini_side_mixed' / f'view{k}.png'
+    mixed.parent.mkdir(exist_ok=True)
+    shutil.copyfile(src if k == 1 else dst, mixed)
 (OUT / 'outline.json').write_text(json.dumps(results, indent=2))
 for name, r in results.items():
     print(f"{name}: IoU {r['iou']:.1%}, left out {r['left_out_px']} px, added {r['added_px']} px "

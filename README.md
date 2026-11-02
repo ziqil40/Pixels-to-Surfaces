@@ -1,6 +1,6 @@
-# Texture consistency on 3D models
+# Monkey See, Monkey Paint
 
-UC Irvine ICS Honors research project. Do textures made by 2D image generators (Gemini) stay
+Texture consistency on 3D models: a UC Irvine ICS Honors research project. Do textures made by 2D image generators (Gemini) stay
 consistent with a 3D model's geometry? The test model is Blender's Suzanne.
 
 - **Week 1:** texture Suzanne from one Gemini image of the front, then fill the parts the camera

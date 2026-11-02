@@ -7,7 +7,8 @@ Part 1, no Gemini images needed (suzanne/multiview/coverage/):
   coverage.json        - the same as numbers, plus how much each pair of views overlaps
 
 Part 2, for every folder in suzanne/multiview/ that holds view1.png ... view6.png
-(standin_unlit, standin_lit, gemini_side, and gemini_side_aligned from step 9), in results/<folder>/:
+(standin_unlit, standin_lit, gemini_side, plus gemini_side_aligned and gemini_side_mixed from
+step 9), in results/<folder>/:
   disagreement_uv.png  - where two or more views see the same spot clearly: how different
                          their colors are (color difference in CIELAB, "Delta E")
   combined_texture.png - all 6 views blended into one texture, each weighted by how
@@ -43,7 +44,7 @@ CLEAR_COS = 0.5
 KEEP_FULL, KEEP_NONE = 0.60, 0.35
 DE_CLEAR = 10            # Delta E above this: clearly different colors (2.3 is barely noticeable)
 MIN_CHROMA = 8           # hue is only measured where both colors are colorful enough (not gray/black/white)
-FOLDERS = ['standin_unlit', 'standin_lit', 'gemini_side', 'gemini_side_aligned']
+FOLDERS = ['standin_unlit', 'standin_lit', 'gemini_side', 'gemini_side_aligned', 'gemini_side_mixed']
 AGREE = 25               # two colors agree if they differ by less than this (lightness counts half,
                          # so painted-in light and shadow matter less than a change of color).
                          # 15 split the same fur into patches by shading; 35 was almost the blend.

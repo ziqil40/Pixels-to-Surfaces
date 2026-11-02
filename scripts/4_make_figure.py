@@ -9,7 +9,8 @@ Output (in suzanne/synthesis/):
   row_E_figure.png
   6-view experiment: multiview_inputs_figure.png, uv_coverage_figure.png, overlap_figure.png,
   consistency_figure.png, and (once the Gemini images exist) multiview_gemini*_figure.png,
-  combined_figure.png, fixes_figure.png (lining up and majority vote)
+  combined_figure.png, fixes_figure.png (lining up and majority vote), lineup_figure.png
+  (three ways of lining up)
 """
 from pathlib import Path
 
@@ -162,6 +163,10 @@ if (OUT / 'renders' / 'mv_gemini_side_aligned_vote_000.png').exists():
                  ('mv_gemini_side_vote', 'Majority vote'),
                  ('mv_gemini_side_aligned_combined', 'Lined up + blend'),
                  ('mv_gemini_side_aligned_vote', 'Lined up +\nmajority vote')], 'fixes_figure.png')
+if (OUT / 'renders' / 'mv_gemini_side_mixed_combined_000.png').exists():
+    make_figure([('mv_gemini_side_combined', 'Not lined up'),
+                 ('mv_gemini_side_aligned_combined', 'All 6 views\nlined up'),
+                 ('mv_gemini_side_mixed_combined', 'Front as drawn,\nother 5 lined up')], 'lineup_figure.png')
 make_figure(ALL_ROWS, 'comparison_figure_all_versions.png')
 make_figure(ZEBRA_ROWS, 'zebra_figure.png')
 make_figure(ZEBRA_SEAM_ROWS, 'zebra_seams_figure.png')

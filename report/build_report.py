@@ -79,6 +79,11 @@ al = {v['view']: outline[f'gemini_side_aligned_view{v["view"]}'] for v in views}
 align_rows = ''.join(
     f'<tr><td>View {v["view"]}</td><td>{v["name"]}</td><td class="mono">{pct(ious[v["view"]])}</td>'
     f'<td class="mono">{pct(al[v["view"]]["iou"])}</td><td class="mono">{al[v["view"]]["scale"]:.2f}</td></tr>' for v in views)
+gem_mx = load(MV / 'results' / 'gemini_side_mixed' / 'stats.json')
+mixed_rows = ''.join(
+    f'<tr><td>{name}</td><td class="mono">{st["median_delta_e"]:.1f}</td><td class="mono">{st["median_hue_difference_deg"]:.1f}°</td></tr>'
+    for name, st in [('Not lined up', gem), ('All 6 lined up', gem_al), ('Front as drawn, other 5 lined up', gem_mx)])
+pair = lambda st, p: st['pairs'][p]['median_delta_e']
 
 week2 = f'''
 <section class="col week-head" id="week2">
@@ -155,6 +160,16 @@ week2 = f'''
     <li><strong>Overall, the views agree slightly less after lining up</strong> (ΔE {gem["median_delta_e"]:.1f} → {gem_al["median_delta_e"]:.1f}, hue {gem["median_hue_difference_deg"]:.1f}° → {gem_al["median_hue_difference_deg"]:.1f}°). The outline shows where the edge is, not where the eyes are.</li>
   </ul>
 
+  <h3>Keeping the front as drawn, lining up the other 5</h3>
+  <p class="col">Lining up broke only the front, so this version keeps the front view as Gemini drew it and uses the lined-up images for views 2–6.</p>
+  <figure><img src="{img(SYN / 'lineup_figure.png', width=1600)}" alt="Three rows of Suzanne at four angles: not lined up, all 6 lined up, and front as drawn with the other 5 lined up. The last row has the front face in place and a cream chin side."><figcaption>Rows: not lined up; all 6 lined up; front as drawn, other 5 lined up.</figcaption></figure>
+  <div class="files"><table><thead><tr><th>Version</th><th>Median ΔE where views overlap</th><th>Median hue difference</th></tr></thead><tbody>{mixed_rows}</tbody></table></div>
+  <ul class="col findings">
+    <li><strong>The front is back and the side stays fixed.</strong> At 0° the eyes and mouth are in place again, and at 45° and 90° the side of the chin is cream. Of the three, this looks the most like one consistent toy.</li>
+    <li><strong>The views still agree a little less than without lining up</strong> (ΔE {gem_mx["median_delta_e"]:.1f} vs {gem["median_delta_e"]:.1f}). The pairs with the front view are back to their old values (front and top: ΔE {pair(gem_mx, "1-3"):.1f} vs {pair(gem, "1-3"):.1f}). The rest of the gap comes from the side: view 4, shrunk to {al[4]["scale"]:.2f}, now disagrees more with view 2 (ΔE {pair(gem, "2-4"):.1f} → {pair(gem_mx, "2-4"):.1f}), and these two views share the largest area.</li>
+    <li><strong>A few dark spots remain near the brow</strong> (45° and 90°), where the shrunk side views no longer reach the edge of the model and paint background color onto it.</li>
+  </ul>
+
   <h3>Majority vote instead of blending</h3>
   <p class="col">Blending averages every view, so where one view paints brown and another cream, the spot turns tan. With a majority vote, each view backs the colors close to its own, with its weight; the color with the most support wins, and only the views that agree with it are averaged. If 70% of the weight at a spot is brown, the spot is brown. Two colors count as the same if they differ by less than 25 (ΔE with lightness counted half, so light and shadow on the same fur don't split it; a stricter 15 broke the back of the head into patches).</p>
   <ul class="col findings">
@@ -167,7 +182,7 @@ week2 = f'''
 <section>
   <h2>Possible next steps</h2>
   <ul class="col findings">
-    <li><strong>Line up using what is inside the outline</strong> (eyes, nose, the edge of the cream face), or use the outline only for views that are clearly off, like view 4.</li>
+    <li><strong>Line up using what is inside the outline</strong> (eyes, nose, the edge of the cream face), or let each part of an image move by a different amount (a flexible warp): Gemini changes the shape, not only the size, so one scale and shift per view can't fit everything.</li>
     <li><strong>Fill the {pct(gem["share_unseen"])} that no view sees</strong> from the surrounding surface, as last week's fill did for the single view.</li>
     <li><strong>Repeat with the zebra texture.</strong> Brown fur hides small mismatches; stripes have to continue from one view into the next, which is a much stricter test of consistency.</li>
     <li><strong>Compare with a model that is forced to follow the shape</strong>, such as the depth-guided SDXL from the first baseline.</li>
@@ -184,6 +199,7 @@ new_rows = [
     ('suzanne/multiview/inputs/', 'The 6 gray views to give Gemini, and their outlines.'),
     ('suzanne/multiview/gemini_side/', 'Gemini\'s images (view1.png … view6.png).'),
     ('suzanne/multiview/gemini_side_aligned/', 'The same images lined up with the model\'s outline (made by step 9).'),
+    ('suzanne/multiview/gemini_side_mixed/', 'The front image as Gemini drew it, with views 2–6 lined up (made by step 9).'),
     ('suzanne/multiview/coverage/, results/, outline/', 'Maps and numbers from steps 8 and 9.'),
     ('report/', 'This page: <code>build_report.py</code> rebuilds it from the current results.'),
 ]
