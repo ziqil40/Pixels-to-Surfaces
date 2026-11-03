@@ -1,7 +1,9 @@
-# Monkey See, Monkey Paint
+# Seams Legit
 
-Texture consistency on 3D models: a UC Irvine ICS Honors research project. Do textures made by 2D image generators (Gemini) stay
-consistent with a 3D model's geometry? The test model is Blender's Suzanne.
+Do 2D generative image models produce textures that are consistent with 3D geometry? A UC Irvine
+ICS Honors research project: a Blender + Python pipeline projects AI-generated textures (Gemini)
+onto 3D meshes, renders them from multiple viewpoints, and measures where the textures break down.
+The test model so far is Blender's Suzanne.
 
 - **Week 1:** texture Suzanne from one Gemini image of the front, then fill the parts the camera
   never saw with texture synthesis (image quilting).
