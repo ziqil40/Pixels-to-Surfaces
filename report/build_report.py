@@ -84,6 +84,10 @@ mixed_rows = ''.join(
     f'<tr><td>{name}</td><td class="mono">{st["median_delta_e"]:.1f}</td><td class="mono">{st["median_hue_difference_deg"]:.1f}°</td></tr>'
     for name, st in [('Not lined up', gem), ('All 6 lined up', gem_al), ('Front as drawn, other 5 lined up', gem_mx)])
 pair = lambda st, p: st['pairs'][p]['median_delta_e']
+# Pairs without the front view: which one lining up helped most and hurt most
+change = {p: pair(gem_mx, p) - pair(gem, p) for p in gem['pairs'] if '1' not in p.split('-')}
+helped, hurt = min(change, key=change.get), max(change, key=change.get)
+views_of = lambda p: 'views {} and {}'.format(*p.split('-'))
 
 week2 = f'''
 <section class="col week-head" id="week2">
@@ -166,7 +170,7 @@ week2 = f'''
   <div class="files"><table><thead><tr><th>Version</th><th>Median ΔE where views overlap</th><th>Median hue difference</th></tr></thead><tbody>{mixed_rows}</tbody></table></div>
   <ul class="col findings">
     <li><strong>The front is back and the side stays fixed.</strong> At 0° the eyes and mouth are in place again, and at 45° and 90° the side of the chin is cream. Of the three, this looks the most like one consistent toy.</li>
-    <li><strong>The views still agree a little less than without lining up</strong> (ΔE {gem_mx["median_delta_e"]:.1f} vs {gem["median_delta_e"]:.1f}). The pairs with the front view are back to their old values (front and top: ΔE {pair(gem_mx, "1-3"):.1f} vs {pair(gem, "1-3"):.1f}). The rest of the gap comes from the side: view 4, shrunk to {al[4]["scale"]:.2f}, now disagrees more with view 2 (ΔE {pair(gem, "2-4"):.1f} → {pair(gem_mx, "2-4"):.1f}), and these two views share the largest area.</li>
+    <li><strong>The views still agree a little less than without lining up</strong> (ΔE {gem_mx["median_delta_e"]:.1f} vs {gem["median_delta_e"]:.1f}). The pairs with the front view are back to their old values (front and top: ΔE {pair(gem_mx, "1-3"):.1f} vs {pair(gem, "1-3"):.1f}). The rest of the gap comes from lining up the other views, which helps some pairs and hurts others: {views_of(helped)} agree better (ΔE {pair(gem, helped):.1f} → {pair(gem_mx, helped):.1f}), {views_of(hurt)} worse ({pair(gem, hurt):.1f} → {pair(gem_mx, hurt):.1f}).</li>
     <li><strong>A few dark spots remain near the brow</strong> (45° and 90°), where the shrunk side views no longer reach the edge of the model and paint background color onto it.</li>
   </ul>
 

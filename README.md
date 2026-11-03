@@ -1,4 +1,4 @@
-# Seams Legit
+# From Pixels to Surfaces: Evaluating the 3D Consistency of AI-Generated Textures
 
 Do 2D generative image models produce textures that are consistent with 3D geometry? A UC Irvine
 ICS Honors research project: a Blender + Python pipeline projects AI-generated textures (Gemini)

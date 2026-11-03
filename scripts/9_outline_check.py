@@ -6,7 +6,8 @@ from the image border; everything the fill can't reach is the model. Gemini some
 background that is lighter in the middle, so the background is modeled as a smooth surface
 fitted to the pixels the fill has reached, and the fill is repeated. Gaps up to 16 px are then
 closed, because dark stripes in shadow can look like the dark background and let the fill
-leak into the model.
+leak into the model. Only the largest connected piece is kept: the toy is one piece, and a
+shadow Gemini draws on the floor below it is a separate one.
 
 Reports IoU (overlap of the two outlines; 100% = identical) and saves an overlay:
 gray = both agree, red = model area Gemini left out, blue = area Gemini added.
@@ -58,16 +59,35 @@ def reference_mask(view):
     return np.asarray(Image.open(MV / 'inputs' / f'view{view}_mask.png'))[..., 3] > 127
 
 
-def flood_from_border(bg_like):
-    filled = np.zeros_like(bg_like)
-    filled[0], filled[-1], filled[:, 0], filled[:, -1] = bg_like[0], bg_like[-1], bg_like[:, 0], bg_like[:, -1]
+def grow(filled, allowed):
+    # Spread from the filled pixels to neighboring allowed pixels until nothing changes
     while True:
         grown = filled.copy()
         grown[1:] |= filled[:-1]; grown[:-1] |= filled[1:]; grown[:, 1:] |= filled[:, :-1]; grown[:, :-1] |= filled[:, 1:]
-        grown &= bg_like
+        grown &= allowed
         if (grown == filled).all():
             return filled
         filled = grown
+
+
+def flood_from_border(bg_like):
+    filled = np.zeros_like(bg_like)
+    filled[0], filled[-1], filled[:, 0], filled[:, -1] = bg_like[0], bg_like[-1], bg_like[:, 0], bg_like[:, -1]
+    return grow(filled, bg_like)
+
+
+def largest_piece(mask):
+    best, rest = np.zeros_like(mask), mask.copy()
+    while rest.sum() > best.sum():
+        # Start from the pixel closest to the middle of what is left, and take its whole piece
+        ys, xs = np.nonzero(rest)
+        i = np.argmin((ys - ys.mean()) ** 2 + (xs - xs.mean()) ** 2)
+        piece = np.zeros_like(mask); piece[ys[i], xs[i]] = True
+        piece = grow(piece, rest)
+        if piece.sum() > best.sum():
+            best = piece
+        rest &= ~piece
+    return best
 
 
 def gemini_mask(img):
@@ -80,7 +100,7 @@ def gemini_mask(img):
         coef = np.linalg.lstsq(np.stack([t[filled][::17] for t in terms], axis=1), img[filled][::17], rcond=None)[0]
         bg = sum(t[..., None] * c for t, c in zip(terms, coef))   # elementwise: big "@" segfaults here
     filled = flood_from_border(np.abs(img - bg).max(axis=2) < BG_TOLERANCE)
-    return close_gaps(~filled)
+    return largest_piece(close_gaps(~filled))
 
 
 def load(path, size):
