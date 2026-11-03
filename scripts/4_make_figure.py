@@ -137,7 +137,10 @@ if (MV / 'inputs' / 'view1_gray.png').exists():
     make_view_grid('multiview_inputs_figure.png', [grays], labels, ['Gray input\nfor Gemini'])
     if (MV / 'coverage' / 'overlap_count.png').exists():
         uvs = [Image.open(MV / 'coverage' / f'view{k}_uv.png') for k in range(1, 7)]
-        make_view_grid('uv_coverage_figure.png', [grays + [None], uvs + [Image.open(MV / 'coverage' / 'overlap_count.png')]],
+        # No single camera sees all 6 views' worth, so the top of the last column shows the count on the model
+        overlap_render = OUT / 'renders' / 'mv_overlap_045.png'
+        on_model = Image.open(overlap_render).crop((130, 193, 790, 853)) if overlap_render.exists() else None
+        make_view_grid('uv_coverage_figure.png', [grays + [on_model], uvs + [Image.open(MV / 'coverage' / 'overlap_count.png')]],
                        labels + ['All 6 views\n(how many see it)'], ['Camera view', 'UV pieces this\nview sees clearly\n(white)'],
                        extra=True)
     for folder, label in [('gemini_side', 'Gemini'), ('gemini_side_aligned', 'Gemini,\nlined up')]:

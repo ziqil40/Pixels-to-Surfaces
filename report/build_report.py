@@ -113,7 +113,7 @@ week2 = f'''
 <section>
   <h2>Which UV pieces each view sees</h2>
   <p class="col">For each view, the parts of Suzanne's flattened UV layout that the camera sees clearly (within 60° of head-on and not blocked) are marked white. The last map counts how many views see each spot.</p>
-  <figure><img src="{img(SYN / 'uv_coverage_figure.png', width=1800)}" alt="Top: the six camera views. Bottom: the UV layout for each view, with the parts it sees clearly in white, and a combined map counting how many views see each spot."><figcaption>White = seen clearly by that view; black = not; gray = space between UV pieces. In the last map: red = no view, white = one view, darker blue = more views.</figcaption></figure>
+  <figure><img src="{img(SYN / 'uv_coverage_figure.png', width=1800)}" alt="Top: the six camera views. Bottom: the UV layout for each view, with the parts it sees clearly in white, and in the last column a count of how many views see each spot, on the model and on the layout."><figcaption>White = seen clearly by that view; black = not; gray = space between UV pieces. In the last column, on the model (top, seen at 45°) and on the UV layout (bottom): red = no view, white = one view, darker blue = more views.</figcaption></figure>
   <div class="split">
     <div class="files"><table><thead><tr><th>View</th><th>Position</th><th>Surface seen clearly</th></tr></thead><tbody>{view_rows}
       <tr><td>All 6</td><td>seen by at least one</td><td class="mono">{pct(cov["seen_by_at_least_one"])}</td></tr>
