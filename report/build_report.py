@@ -150,8 +150,8 @@ week2 = f'''
 </section>
 
 <section>
-  <h2>Adjustments: lining up and majority vote</h2>
-  <p class="col">Two changes to how the 6 views are combined into one texture, tested one at a time and together.</p>
+  <h2>Adjustments: lining up each view</h2>
+  <p class="col">Gemini drew some views larger than the model, so their colors land on the wrong part of it. This section tests moving each image onto the model before the 6 views are combined.</p>
   <p class="col"><strong>How the blend above works.</strong> Every spot on the model has a known position in each camera's image, so its color can be read from each Gemini view. The colors are averaged, each weighted by how directly its view looks at the spot: full weight within 53° of head-on, fading to zero at 70°, and zero where the spot is hidden.</p>
 
   <h3>Lining up each image with the model's outline</h3>
@@ -173,14 +173,6 @@ week2 = f'''
     <li><strong>The views still agree a little less than without lining up</strong> (ΔE {gem_mx["median_delta_e"]:.1f} vs {gem["median_delta_e"]:.1f}). The pairs with the front view are back to their old values (front and top: ΔE {pair(gem_mx, "1-3"):.1f} vs {pair(gem, "1-3"):.1f}). The rest of the gap comes from lining up the other views, which helps some pairs and hurts others: {views_of(helped)} agree better (ΔE {pair(gem, helped):.1f} → {pair(gem_mx, helped):.1f}), {views_of(hurt)} worse ({pair(gem, hurt):.1f} → {pair(gem_mx, hurt):.1f}).</li>
     <li><strong>A few dark spots remain near the brow</strong> (45° and 90°), where the shrunk side views no longer reach the edge of the model and paint background color onto it.</li>
   </ul>
-
-  <h3>Majority vote instead of blending</h3>
-  <p class="col">Blending averages every view, so where one view paints brown and another cream, the spot turns tan. With a majority vote, each view backs the colors close to its own, with its weight; the color with the most support wins, and only the views that agree with it are averaged. If 70% of the weight at a spot is brown, the spot is brown. Two colors count as the same if they differ by less than 25 (ΔE with lightness counted half, so light and shadow on the same fur don't split it; a stricter 15 broke the back of the head into patches).</p>
-  <ul class="col findings">
-    <li><strong>The vote overrules at least one view on {pct(gem["share_outvoted"])} of the surface.</strong> There, edges between brown and cream come out sharper instead of mixing, for example at the back of the head (180°).</li>
-    <li><strong>The overall look barely changes</strong>, because a vote needs several views: {pct(cov["by_number_of_views"]["1"])} of the surface is seen clearly by only one view, so there is nothing to vote against.</li>
-  </ul>
-  <figure><img src="{img(SYN / 'fixes_figure.png', width=1600)}" alt="Four rows of Suzanne at four angles: the blend, majority vote, lined up plus blend, lined up plus majority vote."><figcaption>Rows: the blend from above; majority vote; lined up + blend; lined up + majority vote. The pale patch behind the ear at 90°, in every row, is a spot no view sees.</figcaption></figure>
 </section>
 
 <section>
