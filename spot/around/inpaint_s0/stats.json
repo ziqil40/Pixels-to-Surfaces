@@ -1,0 +1,64 @@
+{
+  "views": [
+    {
+      "view": 1,
+      "name": "front",
+      "known": 0.0,
+      "surface_painted": 0.09065234438690342
+    },
+    {
+      "view": 2,
+      "name": "front left",
+      "known": 0.42757590342116875,
+      "surface_painted": 0.16197388137922467
+    },
+    {
+      "view": 3,
+      "name": "front right",
+      "known": 0.42875406088316687,
+      "surface_painted": 0.2352791602288873
+    },
+    {
+      "view": 4,
+      "name": "left side",
+      "known": 0.6125528776220361,
+      "surface_painted": 0.3233596279416446
+    },
+    {
+      "view": 5,
+      "name": "right side",
+      "known": 0.611478620221739,
+      "surface_painted": 0.4109800694115546
+    },
+    {
+      "view": 6,
+      "name": "back left",
+      "known": 0.6016037307210298,
+      "surface_painted": 0.5950158000574548
+    },
+    {
+      "view": 7,
+      "name": "back right",
+      "known": 0.7156573448570273,
+      "surface_painted": 0.7282525990512201
+    },
+    {
+      "view": 8,
+      "name": "back",
+      "known": 0.9237750040878617,
+      "surface_painted": 0.7403452720172053
+    },
+    {
+      "view": 9,
+      "name": "top",
+      "known": 0.6481844296474762,
+      "surface_painted": 0.8389966381204531
+    },
+    {
+      "view": 10,
+      "name": "bottom",
+      "known": 0.4860707843913598,
+      "surface_painted": 0.9752536937972158
+    }
+  ]
+}

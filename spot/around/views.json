@@ -1,0 +1,62 @@
+[
+  {
+    "view": 1,
+    "name": "front",
+    "azimuth": 0,
+    "elevation": 0
+  },
+  {
+    "view": 2,
+    "name": "front left",
+    "azimuth": 45,
+    "elevation": 0
+  },
+  {
+    "view": 3,
+    "name": "front right",
+    "azimuth": 315,
+    "elevation": 0
+  },
+  {
+    "view": 4,
+    "name": "left side",
+    "azimuth": 90,
+    "elevation": 0
+  },
+  {
+    "view": 5,
+    "name": "right side",
+    "azimuth": 270,
+    "elevation": 0
+  },
+  {
+    "view": 6,
+    "name": "back left",
+    "azimuth": 135,
+    "elevation": 0
+  },
+  {
+    "view": 7,
+    "name": "back right",
+    "azimuth": 225,
+    "elevation": 0
+  },
+  {
+    "view": 8,
+    "name": "back",
+    "azimuth": 180,
+    "elevation": 0
+  },
+  {
+    "view": 9,
+    "name": "top",
+    "azimuth": 0,
+    "elevation": 80
+  },
+  {
+    "view": 10,
+    "name": "bottom",
+    "azimuth": 0,
+    "elevation": -80
+  }
+]
