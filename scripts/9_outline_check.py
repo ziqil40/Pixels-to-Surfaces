@@ -23,18 +23,22 @@ is fur and ears, not a bigger face), so gemini_side_mixed/ keeps the front view 
 it and uses the lined-up images for views 2-6.
 
 Checks last week's front-view images (suzanne_gemini.png, zebra.jpeg), the 6-view images in
-multiview/gemini_side/, and the lined-up versions.
-Run:  python3 scripts/9_outline_check.py   (before step 8)
+multiview/gemini_side/, the lined-up versions, and week 3's Gemini images made from shape maps
+(gemini_lines/, gemini_depth/, gemini_normal/; checked only, not lined up). (Week 3's image sets are scored by step 14
+instead: Stable Diffusion paints shaded photo backgrounds that this color-based fill can't follow.)
+Run:  python3 scripts/9_outline_check.py [model]   (before step 8; model defaults to suzanne)
 """
 import json
 import shutil
+import sys
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-SUZ = ROOT / 'suzanne'
+MODEL = sys.argv[1] if len(sys.argv) > 1 else 'suzanne'
+SUZ = ROOT / MODEL
 MV = SUZ / 'multiview'
 OUT = MV / 'outline'
 OUT.mkdir(parents=True, exist_ok=True)
@@ -163,8 +167,9 @@ def align(src, dst, view):
 
 
 results = {}
-for name, path in [('fur_front', SUZ / 'suzanne_gemini.png'), ('zebra_front', SUZ / 'zebra.jpeg')]:
-    results[name] = check(name, path, 1)
+if MODEL == 'suzanne':
+    for name, path in [('fur_front', SUZ / 'suzanne_gemini.png'), ('zebra_front', SUZ / 'zebra.jpeg')]:
+        results[name] = check(name, path, 1)
 for k in range(1, 7):
     src = MV / 'gemini_side' / f'view{k}.png'
     if not src.exists():
@@ -176,6 +181,11 @@ for k in range(1, 7):
     mixed = MV / 'gemini_side_mixed' / f'view{k}.png'
     mixed.parent.mkdir(exist_ok=True)
     shutil.copyfile(src if k == 1 else dst, mixed)
+for folder in ['gemini_lines', 'gemini_depth', 'gemini_normal']:   # week 3: Gemini given shape maps (check only)
+    for k in range(1, 7):
+        src = MV / folder / f'view{k}.png'
+        if src.exists():
+            results[f'{folder}_view{k}'] = check(f'{folder}_view{k}', src, k)
 (OUT / 'outline.json').write_text(json.dumps(results, indent=2))
 for name, r in results.items():
     print(f"{name}: IoU {r['iou']:.1%}, left out {r['left_out_px']} px, added {r['added_px']} px "

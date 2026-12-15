@@ -4,3 +4,12 @@ __pycache__/
 
 # Course homework (the quilting code is ported in scripts/course_quilting.py)
 suzanne/4_quilting copy.pdf
+
+# Python environment for steps 12, 14 and 15 (Stable Diffusion, ControlNet, rembg)
+.venv/
+
+# Per-pixel UV lookups (step 10 remakes them in seconds)
+*_uv.npz
+
+# Downloaded archive (unpacked next to it)
+spot/download/spot.zip

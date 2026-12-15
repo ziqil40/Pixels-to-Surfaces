@@ -6,9 +6,9 @@ Part 1, no Gemini images needed (suzanne/multiview/coverage/):
                          darker blue = more)
   coverage.json        - the same as numbers, plus how much each pair of views overlaps
 
-Part 2, for every folder in suzanne/multiview/ that holds view1.png ... view6.png
-(standin_unlit, standin_lit, gemini_side, plus gemini_side_aligned and gemini_side_mixed from
-step 9), in results/<folder>/:
+Part 2, for every folder in <model>/multiview/ that holds view1.png ... view6.png
+(standin_unlit, standin_lit, gemini_side, gemini_side_aligned and gemini_side_mixed from step 9,
+and the Stable Diffusion sets sd_* from step 12), in results/<folder>/:
   disagreement_uv.png  - where two or more views see the same spot clearly: how different
                          their colors are (color difference in CIELAB, "Delta E")
   combined_texture.png - all 6 views blended into one texture, each weighted by how
@@ -25,9 +25,10 @@ step 9), in results/<folder>/:
 "Seen clearly" = facing within 60 degrees of the camera and not blocked, the same rule as the
 coverage study. Colors are blended with the same 53-70 degree ramp as step 2.
 
-Run:  python3 scripts/8_compare_views.py
+Run:  python3 scripts/8_compare_views.py [model]   (model defaults to suzanne)
 """
 import json
+import sys
 from itertools import combinations
 from pathlib import Path
 
@@ -37,14 +38,18 @@ from PIL import Image
 from texture_utils import bilinear, pad_islands
 
 ROOT = Path(__file__).resolve().parent.parent
-SYN = ROOT / 'suzanne' / 'synthesis'
-MV = ROOT / 'suzanne' / 'multiview'
+MODEL = sys.argv[1] if len(sys.argv) > 1 else 'suzanne'
+SYN = ROOT / MODEL / 'synthesis'
+MV = ROOT / MODEL / 'multiview'
 N = 1024
 CLEAR_COS = 0.5
 KEEP_FULL, KEEP_NONE = 0.60, 0.35
 DE_CLEAR = 10            # Delta E above this: clearly different colors (2.3 is barely noticeable)
 MIN_CHROMA = 8           # hue is only measured where both colors are colorful enough (not gray/black/white)
-FOLDERS = ['standin_unlit', 'standin_lit', 'gemini_side', 'gemini_side_aligned', 'gemini_side_mixed']
+NOT_VIEWS = {'inputs', 'sd_maps', 'outline', 'coverage', 'results'}
+FOLDERS = sorted((d.name for d in MV.iterdir() if d.is_dir() and d.name not in NOT_VIEWS
+                  and all((d / f'view{k}.png').exists() for k in range(1, 7))),
+                 key=lambda f: (not f.startswith('standin'), f))
 AGREE = 25               # two colors agree if they differ by less than this (lightness counts half,
                          # so painted-in light and shadow matter less than a change of color).
                          # 15 split the same fur into patches by shading; 35 was almost the blend.
