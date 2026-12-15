@@ -1,0 +1,88 @@
+{
+  "views": [
+    {
+      "view": 1,
+      "name": "front",
+      "known": 0.0,
+      "surface_painted": 0.21498746359481677
+    },
+    {
+      "view": 2,
+      "name": "front left 30\u00b0",
+      "known": 0.637544144119385,
+      "surface_painted": 0.2839490606480898
+    },
+    {
+      "view": 3,
+      "name": "front right 30\u00b0",
+      "known": 0.6486402924161434,
+      "surface_painted": 0.3491941768242898
+    },
+    {
+      "view": 4,
+      "name": "front left 60\u00b0",
+      "known": 0.6601371702289799,
+      "surface_painted": 0.41700445026881444
+    },
+    {
+      "view": 5,
+      "name": "front right 60\u00b0",
+      "known": 0.6609645462133034,
+      "surface_painted": 0.4827105092901687
+    },
+    {
+      "view": 6,
+      "name": "left side",
+      "known": 0.7279872293654809,
+      "surface_painted": 0.5077192424001273
+    },
+    {
+      "view": 7,
+      "name": "right side",
+      "known": 0.7291212337968213,
+      "surface_painted": 0.5364506574119816
+    },
+    {
+      "view": 8,
+      "name": "back left 120\u00b0",
+      "known": 0.4232680766050126,
+      "surface_painted": 0.6255531830893919
+    },
+    {
+      "view": 9,
+      "name": "back right 120\u00b0",
+      "known": 0.4626639592578643,
+      "surface_painted": 0.723915905835371
+    },
+    {
+      "view": 10,
+      "name": "back left 150\u00b0",
+      "known": 0.7575610953839044,
+      "surface_painted": 0.7750660925895686
+    },
+    {
+      "view": 11,
+      "name": "back right 150\u00b0",
+      "known": 0.9027016487206707,
+      "surface_painted": 0.7900973767597992
+    },
+    {
+      "view": 12,
+      "name": "back",
+      "known": 0.939519272698442,
+      "surface_painted": 0.7960524275978677
+    },
+    {
+      "view": 13,
+      "name": "top",
+      "known": 0.5216353677621284,
+      "surface_painted": 0.905266943783576
+    },
+    {
+      "view": 14,
+      "name": "bottom",
+      "known": 0.7432228915662651,
+      "surface_painted": 0.9570785731855285
+    }
+  ]
+}

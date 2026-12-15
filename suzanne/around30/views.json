@@ -1,0 +1,86 @@
+[
+  {
+    "view": 1,
+    "name": "front",
+    "azimuth": 0,
+    "elevation": 0
+  },
+  {
+    "view": 2,
+    "name": "front left 30\u00b0",
+    "azimuth": 30,
+    "elevation": 0
+  },
+  {
+    "view": 3,
+    "name": "front right 30\u00b0",
+    "azimuth": 330,
+    "elevation": 0
+  },
+  {
+    "view": 4,
+    "name": "front left 60\u00b0",
+    "azimuth": 60,
+    "elevation": 0
+  },
+  {
+    "view": 5,
+    "name": "front right 60\u00b0",
+    "azimuth": 300,
+    "elevation": 0
+  },
+  {
+    "view": 6,
+    "name": "left side",
+    "azimuth": 90,
+    "elevation": 0
+  },
+  {
+    "view": 7,
+    "name": "right side",
+    "azimuth": 270,
+    "elevation": 0
+  },
+  {
+    "view": 8,
+    "name": "back left 120\u00b0",
+    "azimuth": 120,
+    "elevation": 0
+  },
+  {
+    "view": 9,
+    "name": "back right 120\u00b0",
+    "azimuth": 240,
+    "elevation": 0
+  },
+  {
+    "view": 10,
+    "name": "back left 150\u00b0",
+    "azimuth": 150,
+    "elevation": 0
+  },
+  {
+    "view": 11,
+    "name": "back right 150\u00b0",
+    "azimuth": 210,
+    "elevation": 0
+  },
+  {
+    "view": 12,
+    "name": "back",
+    "azimuth": 180,
+    "elevation": 0
+  },
+  {
+    "view": 13,
+    "name": "top",
+    "azimuth": 0,
+    "elevation": 80
+  },
+  {
+    "view": 14,
+    "name": "bottom",
+    "azimuth": 0,
+    "elevation": -80
+  }
+]
