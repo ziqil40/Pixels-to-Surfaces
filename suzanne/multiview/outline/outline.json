@@ -196,5 +196,197 @@
       -0.2667529075005177,
       1.947189747589448
     ]
+  },
+  "gemini_lines_view1": {
+    "image": "suzanne/multiview/gemini_lines/view1.png",
+    "view": 1,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.859028981321009,
+    "left_out_px": 0,
+    "added_px": 23426,
+    "model_px": 142750
+  },
+  "gemini_lines_view2": {
+    "image": "suzanne/multiview/gemini_lines/view2.png",
+    "view": 2,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.9285481840788383,
+    "left_out_px": 1,
+    "added_px": 11636,
+    "model_px": 151229
+  },
+  "gemini_lines_view3": {
+    "image": "suzanne/multiview/gemini_lines/view3.png",
+    "view": 3,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.9471801346801347,
+    "left_out_px": 0,
+    "added_px": 8534,
+    "model_px": 153034
+  },
+  "gemini_lines_view4": {
+    "image": "suzanne/multiview/gemini_lines/view4.png",
+    "view": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.9405990081611934,
+    "left_out_px": 10,
+    "added_px": 7596,
+    "model_px": 120449
+  },
+  "gemini_lines_view5": {
+    "image": "suzanne/multiview/gemini_lines/view5.png",
+    "view": 5,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.3868653384972066,
+    "left_out_px": 0,
+    "added_px": 184594,
+    "model_px": 116472
+  },
+  "gemini_lines_view6": {
+    "image": "suzanne/multiview/gemini_lines/view6.png",
+    "view": 6,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.9509135216679345,
+    "left_out_px": 0,
+    "added_px": 7614,
+    "model_px": 147500
+  },
+  "gemini_depth_view1": {
+    "image": "suzanne/multiview/gemini_depth/view1.png",
+    "view": 1,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.711789021246466,
+    "left_out_px": 0,
+    "added_px": 57801,
+    "model_px": 142750
+  },
+  "gemini_depth_view2": {
+    "image": "suzanne/multiview/gemini_depth/view2.png",
+    "view": 2,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.7703044133827784,
+    "left_out_px": 9,
+    "added_px": 45083,
+    "model_px": 151229
+  },
+  "gemini_depth_view3": {
+    "image": "suzanne/multiview/gemini_depth/view3.png",
+    "view": 3,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.858487648246349,
+    "left_out_px": 370,
+    "added_px": 24795,
+    "model_px": 153034
+  },
+  "gemini_depth_view4": {
+    "image": "suzanne/multiview/gemini_depth/view4.png",
+    "view": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.21085459402494913,
+    "left_out_px": 0,
+    "added_px": 450793,
+    "model_px": 120449
+  },
+  "gemini_normal_view1": {
+    "image": "suzanne/multiview/gemini_normal/view1.png",
+    "view": 1,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.8643081599166873,
+    "left_out_px": 0,
+    "added_px": 22411,
+    "model_px": 142750
+  },
+  "gemini_normal_view2": {
+    "image": "suzanne/multiview/gemini_normal/view2.png",
+    "view": 2,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.7161996177612953,
+    "left_out_px": 209,
+    "added_px": 59634,
+    "model_px": 151229
+  },
+  "gemini_normal_view3": {
+    "image": "suzanne/multiview/gemini_normal/view3.png",
+    "view": 3,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.5164222923380634,
+    "left_out_px": 0,
+    "added_px": 143301,
+    "model_px": 153034
+  },
+  "gemini_normal_view4": {
+    "image": "suzanne/multiview/gemini_normal/view4.png",
+    "view": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.8846241499724316,
+    "left_out_px": 118,
+    "added_px": 15576,
+    "model_px": 120449
+  },
+  "gemini_normal_view5": {
+    "image": "suzanne/multiview/gemini_normal/view5.png",
+    "view": 5,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.6540174184527787,
+    "left_out_px": 0,
+    "added_px": 61615,
+    "model_px": 116472
+  },
+  "gemini_normal_view6": {
+    "image": "suzanne/multiview/gemini_normal/view6.png",
+    "view": 6,
+    "size": [
+      1024,
+      1024
+    ],
+    "iou": 0.6989105676365832,
+    "left_out_px": 524,
+    "added_px": 62793,
+    "model_px": 147500
   }
 }

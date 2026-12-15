@@ -1,0 +1,55 @@
+{
+  "median_delta_e": 26.04085922241211,
+  "share_clearly_different": 0.840087770718801,
+  "clearly_different_threshold": 10,
+  "median_hue_difference_deg": 11.649261474609375,
+  "share_measured_for_hue": 0.6006084628998524,
+  "pairs": {
+    "1-3": {
+      "median_delta_e": 63.89115524291992,
+      "shared_surface": 0.02118890181917398,
+      "median_hue_difference_deg": 12.685508728027344
+    },
+    "1-5": {
+      "median_delta_e": 10.861066818237305,
+      "shared_surface": 0.0025837603427926524,
+      "median_hue_difference_deg": 3.622650146484375
+    },
+    "2-4": {
+      "median_delta_e": 14.538100242614746,
+      "shared_surface": 0.0632793913074034,
+      "median_hue_difference_deg": 7.8385772705078125
+    },
+    "2-5": {
+      "median_delta_e": 8.118738174438477,
+      "shared_surface": 0.031058866328641913,
+      "median_hue_difference_deg": 7.69757080078125
+    },
+    "2-6": {
+      "median_delta_e": 17.351213455200195,
+      "shared_surface": 0.026116649544948127,
+      "median_hue_difference_deg": 16.224166870117188
+    },
+    "3-5": {
+      "median_delta_e": 16.443986892700195,
+      "shared_surface": 0.010717437901903921,
+      "median_hue_difference_deg": 2.60504150390625
+    },
+    "3-6": {
+      "median_delta_e": 38.92634582519531,
+      "shared_surface": 0.09001407632634753,
+      "median_hue_difference_deg": 12.01470947265625
+    },
+    "4-6": {
+      "median_delta_e": 65.64028930664062,
+      "shared_surface": 0.00988443356738757,
+      "median_hue_difference_deg": 17.6812744140625
+    },
+    "5-6": {
+      "median_delta_e": 28.576181411743164,
+      "shared_surface": 0.027795060263626235,
+      "median_hue_difference_deg": 14.881439208984375
+    }
+  },
+  "share_unseen": 0.04523027505679105
+}
